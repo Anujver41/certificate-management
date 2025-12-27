@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Certificates</title>
+
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .upload-box {
+            margin-bottom: 30px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #111827;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .pdf-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>My Certificates</h2>
+
+<!-- ✅ UPLOAD FORM (THIS WAS MISSING) -->
+<div class="upload-box">
+    <form th:action="@{/upload}" method="post" enctype="multipart/form-data">
+        <input type="file" name="image" accept="image/*,.pdf" required>
+        <button type="submit">Add Certificate</button>
+    </form>
+</div>
+
+<!-- ✅ GRID CONTAINER -->
+<div class="grid">
+
+    <div class="card" th:each="cert : ${certificates}">
+
+        <!-- IMAGE -->
+        <img th:if="${#strings.endsWith(cert.imagePath, '.jpg')
+                  or #strings.endsWith(cert.imagePath, '.png')
+                  or #strings.endsWith(cert.imagePath, '.jpeg')}"
+             th:src="${cert.imagePath}"
+             alt="Certificate Image"/>
+
+        <!-- PDF -->
+        <a th:if="${#strings.endsWith(cert.imagePath, '.pdf')}"
+           th:href="${cert.imagePath}"
+           target="_blank"
+           class="pdf-link">
+            📄 View Certificate
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
